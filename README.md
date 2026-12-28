@@ -1,4 +1,4 @@
-# AI Application Security Blogs
+# AI Application Security Labs
 
 Code for my blog series on AI application security. I built one small airline support agent, **FlyBot**, and every post breaks it in a new way, then tries to fix it.
 
