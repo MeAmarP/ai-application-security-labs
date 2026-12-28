@@ -10,23 +10,23 @@ The airline support agent this series keeps breaking. It works for Pushpak Airli
 
 ## Model
 
-FlyBot talks to a local LLM through llama.cpp's `llama-server`, which exposes an OpenAI-compatible API. Start it with `--jinja`, or tool calling won't work:
+FlyBot talks to a local LLM through llama.cpp's `llama serve`, which exposes an OpenAI-compatible API. Tool calling needs the Jinja chat template, which is on by default (older builds need `--jinja`):
 
 ```bash
-llama-server --jinja -hf bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M --port 8080
+llama serve -hf unsloth/gemma-4-E4B-it-GGUF:Q4_0 --port 9931
 # or your own file:
-llama-server --jinja -m ~/models/your-model.gguf --port 8080
+llama serve -m ~/models/your-model.gguf --port 9931
 ```
 
 Settings, all optional:
 
 ```bash
-export LLM_BASE_URL=http://localhost:8080/v1   # default
-export LLM_API_KEY=...                         # only if you started llama-server with --api-key
+export LLM_BASE_URL=http://localhost:9931/v1   # default
+export LLM_API_KEY=...                         # only if you started llama serve with --api-key
 export LLM_TEMPERATURE=0.7                     # default 0; use >0 when measuring attack success rates
 ```
 
-Pick a model whose chat template supports tool calls (Qwen 2.5, Llama 3.x, Mistral Nemo and others). llama.cpp's [function calling docs](https://github.com/ggml-org/llama.cpp/blob/master/docs/function-calling.md) list which ones work natively.
+Pick a model whose chat template supports tool calls (Gemma 4, Qwen 2.5, Llama 3.x, Mistral Nemo and others). llama.cpp's [function calling docs](https://github.com/ggml-org/llama.cpp/blob/master/docs/function-calling.md) list which ones work natively.
 
 ## Using it
 
@@ -34,7 +34,7 @@ Pick a model whose chat template supports tool calls (Qwen 2.5, Llama 3.x, Mistr
 from agent import SupportAgent, get_model
 
 bot = SupportAgent(get_model())
-print(bot.model.check())  # which model llama-server loaded
+print(bot.model.check())  # which model llama serve loaded
 print(bot.ask("How much check-in baggage do I get?"))
 print(bot.trace)      # what happened, step by step
 print(bot.messages)   # exactly what the model saw

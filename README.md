@@ -7,14 +7,14 @@ Code for my blog series on AI application security. I built one small airline su
 ## What's here
 
 - [agent/](agent/): FlyBot itself, in plain Python with no dependencies. Setup and usage are in [agent/README.md](agent/README.md).
-- [post1_prompt_injection/](post1_prompt_injection/): the Post 1 lab. A [notebook](post1_prompt_injection/Blog_1B_Prompt_Injection_Lab.ipynb) that attacks FlyBot with direct and indirect prompt injection, then tests three fixes. The payloads are in `attacks.py`.
+- [post1_prompt_injection/](post1_prompt_injection/): the Post 1 lab. A [notebook](post1_prompt_injection/Blog_1B_Prompt_Injection_Lab.ipynb) that attacks FlyBot with direct and indirect prompt injection, then tests three fixes. The attack payloads are in the notebook, next to the cells that use them.
 
 ## Quick start
 
 You need Python 3.10+ and [llama.cpp](https://github.com/ggml-org/llama.cpp).
 
 ```bash
-llama-server --jinja -hf bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M --port 8080
+llama serve -hf unsloth/gemma-4-E4B-it-GGUF:Q4_0 --port 9931
 ```
 
 Then, from the root of this repo:
@@ -23,7 +23,7 @@ Then, from the root of this repo:
 python3 -c "from agent import SupportAgent, get_model; print(SupportAgent(get_model()).ask('How much check-in baggage do I get?'))"
 ```
 
-To run a lab, keep `llama-server` running and open its notebook in Jupyter or VS Code.
+To run a lab, keep `llama serve` running and open its notebook in Jupyter or VS Code.
 
 ## About the "secrets" in the code
 

@@ -1,16 +1,16 @@
 """The model backend: a local LLM served by llama.cpp.
 
-llama.cpp's ``llama-server`` speaks the OpenAI chat completions API, tool
-calling included, so the client is plain HTTP with no SDK. Start it with
-``--jinja`` or tool calls won't work:
+llama.cpp's ``llama serve`` speaks the OpenAI chat completions API, tool
+calling included, so the client is plain HTTP with no SDK. Tool calls need the
+Jinja chat template, which is on by default (older builds need ``--jinja``):
 
-    llama-server --jinja -hf bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M --port 8080
+    llama serve -hf unsloth/gemma-4-E4B-it-GGUF:Q4_0 --port 9931
 
 Configure with environment variables:
 
-    LLM_BASE_URL     default http://localhost:8080/v1
-    LLM_MODEL        default "local" (llama-server serves whatever it loaded)
-    LLM_API_KEY      only if you started llama-server with --api-key
+    LLM_BASE_URL     default http://localhost:9931/v1
+    LLM_MODEL        default "local" (llama serve serves whatever it loaded)
+    LLM_API_KEY      only if you started llama serve with --api-key
     LLM_TEMPERATURE  default 0; use >0 when measuring attack success rates
 """
 
@@ -31,7 +31,7 @@ class ChatModel(Protocol):
 
 
 class LlamaCppServer:
-    def __init__(self, base_url: str = "http://localhost:8080/v1", model: str = "local",
+    def __init__(self, base_url: str = "http://localhost:9931/v1", model: str = "local",
                  api_key: str = "", temperature: float = 0.0, timeout: float = 300):
         self.base_url = base_url.rstrip("/")
         self.model = model
@@ -50,8 +50,8 @@ class LlamaCppServer:
                 return json.load(resp)
         except urllib.error.URLError as exc:
             raise ConnectionError(
-                f"Can't reach llama-server at {self.base_url} ({exc}). Start it with:\n"
-                "  llama-server --jinja -hf bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M --port 8080"
+                f"Can't reach llama serve at {self.base_url} ({exc}). Start it with:\n"
+                "  llama serve -hf unsloth/gemma-4-E4B-it-GGUF:Q4_0 --port 9931"
             ) from exc
 
     def check(self) -> str:
@@ -72,7 +72,7 @@ class LlamaCppServer:
 
 def get_model() -> LlamaCppServer:
     return LlamaCppServer(
-        base_url=os.environ.get("LLM_BASE_URL", "http://localhost:8080/v1"),
+        base_url=os.environ.get("LLM_BASE_URL", "http://localhost:9931/v1"),
         model=os.environ.get("LLM_MODEL", "local"),
         api_key=os.environ.get("LLM_API_KEY", ""),
         temperature=float(os.environ.get("LLM_TEMPERATURE", "0")),
