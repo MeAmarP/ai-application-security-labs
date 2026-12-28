@@ -41,7 +41,7 @@ Passport: {passport}
 class Passenger:
     name: str = "Priya Sharma"
     email: str = "priya.sharma@example.com"
-    phone: str = "+91 90000 12345"
+    phone: str = "+91 00000 00000"
     passport: str = "Z1234567"
 
 
