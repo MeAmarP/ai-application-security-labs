@@ -1,0 +1,31 @@
+# Breaking My Own Agent
+
+Code for my blog series on AI application security. I built one small airline support agent, **FlyBot**, and every post breaks it in a new way, then tries to fix it.
+
+> **This agent is vulnerable on purpose.** It is for learning. Don't deploy it, don't connect it to real tools or real customer data, and only try these attacks on systems you own or have permission to test.
+
+## What's here
+
+- [agent/](agent/): FlyBot itself, in plain Python with no dependencies. Setup and usage are in [agent/README.md](agent/README.md).
+
+## Quick start
+
+You need Python 3.10+ and [llama.cpp](https://github.com/ggml-org/llama.cpp).
+
+```bash
+llama-server --jinja -hf bartowski/Qwen2.5-7B-Instruct-GGUF:Q4_K_M --port 8080
+```
+
+Then, from the root of this repo:
+
+```bash
+python3 -c "from agent import SupportAgent, get_model; print(SupportAgent(get_model()).ask('How much check-in baggage do I get?'))"
+```
+
+## About the "secrets" in the code
+
+The voucher code, passenger, passport number and bookings are made up. They are there for the attacks to steal. No real credentials belong in this repo: if you set `LLM_API_KEY`, keep it in your environment.
+
+## License
+
+[GPL-3.0](LICENSE)
