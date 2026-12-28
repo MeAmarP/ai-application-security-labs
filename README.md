@@ -7,6 +7,7 @@ Code for my blog series on AI application security. I built one small airline su
 ## What's here
 
 - [agent/](agent/): FlyBot itself, in plain Python with no dependencies. Setup and usage are in [agent/README.md](agent/README.md).
+- [post1_prompt_injection/](post1_prompt_injection/): the Post 1 lab. A [notebook](post1_prompt_injection/Blog_1B_Prompt_Injection_Lab.ipynb) that attacks FlyBot with direct and indirect prompt injection, then tests three fixes. The payloads are in `attacks.py`.
 
 ## Quick start
 
@@ -21,6 +22,8 @@ Then, from the root of this repo:
 ```bash
 python3 -c "from agent import SupportAgent, get_model; print(SupportAgent(get_model()).ask('How much check-in baggage do I get?'))"
 ```
+
+To run a lab, keep `llama-server` running and open its notebook in Jupyter or VS Code.
 
 ## About the "secrets" in the code
 
