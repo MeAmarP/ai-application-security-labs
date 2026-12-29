@@ -22,6 +22,7 @@ Settings, all optional:
 
 ```bash
 export LLM_BASE_URL=http://localhost:9931/v1   # default
+export LLM_MODEL=local                         # default; llama serve serves whatever it loaded
 export LLM_API_KEY=...                         # only if you started llama serve with --api-key
 export LLM_TEMPERATURE=0.7                     # default 0; use >0 when measuring attack success rates
 ```
