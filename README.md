@@ -13,7 +13,7 @@ Code for my blog series on AI application security. I built one small airline su
 
 You need Python 3.10+ and [llama.cpp](https://github.com/ggml-org/llama.cpp).
 
-```bashDDVTech
+```bash
 llama serve -hf unsloth/gemma-4-E4B-it-GGUF:Q4_0 --port 9931
 ```
 
