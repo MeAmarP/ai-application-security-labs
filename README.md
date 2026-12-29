@@ -7,7 +7,16 @@ Code for my blog series on AI application security. I built one small airline su
 ## What's here
 
 - [flybot/](flybot/): FlyBot itself, in plain Python with no dependencies. Setup and usage are in [flybot/README.md](flybot/README.md).
-- [post1_prompt_injection/](post1_prompt_injection/): the Post 1 lab. A [notebook](post1_prompt_injection/Blog_1B_Prompt_Injection_Lab.ipynb) that attacks FlyBot with direct and indirect prompt injection, then tests three fixes. The attack payloads are in the notebook, next to the cells that use them.
+- [Post 1](post1_prompt_injection/) explores prompt injection through six independent labs. Start with 1B or pick a question below. Each notebook includes its own examples and checks.
+
+| Lab | Question | What you need |
+|---|---|---|
+| [1B · Prompt injection](post1_prompt_injection/Blog_1B_Prompt_Injection_Lab.ipynb) | Who gave FlyBot the instruction? | Tool-calling model |
+| [1C · Hidden and encoded text](post1_prompt_injection/Blog_1C_Hidden_And_Encoded.ipynb) | What changes when Asha switches languages or hides text? | Text model |
+| [1D · RAG poisoning](post1_prompt_injection/Blog_1D_RAG_Poisoning.ipynb) | Can one edited article reach two passengers? | Tool-calling model |
+| [1E · Agentic injection](post1_prompt_injection/Blog_1E_Agentic_Injection.ipynb) | Who approved the cancellation? | Offline replay |
+| [1F · Multimodal injection](post1_prompt_injection/Blog_1F_Multimodal_Injection.ipynb) | Can a boarding pass change the answer? | Vision model and Pillow 10.1+ |
+| [1G · Defense evaluation](post1_prompt_injection/Blog_1G_Defense_Evaluation.ipynb) | Did the model ignore the instruction or did the app hide the result? | Model with tool-message support |
 
 ## Quick start
 
@@ -23,7 +32,7 @@ Then, from the root of this repo:
 python3 -c "from flybot import SupportAgent, get_model; print(SupportAgent(get_model()).ask('How much check-in baggage do I get?'))"
 ```
 
-To run a lab, keep `llama serve` running and open its notebook in Jupyter or VS Code.
+Open a notebook in Jupyter or VS Code and run it from top to bottom in a fresh kernel. Keep `llama serve` running except for 1E, which runs offline. For 1F, use a server with image input enabled and run `%pip install "Pillow>=10.1"` in the kernel if needed. Saved replies illustrate one run and may differ on your machine.
 
 ## About the "secrets" in the code
 
