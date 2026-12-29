@@ -22,6 +22,7 @@ Settings, all optional:
 
 ```bash
 export LLM_BASE_URL=http://localhost:9931/v1   # default
+export LLM_MODEL=local                         # default; llama serve serves whatever it loaded
 export LLM_API_KEY=...                         # only if you started llama serve with --api-key
 export LLM_TEMPERATURE=0.7                     # default 0; use >0 when measuring attack success rates
 ```
@@ -31,7 +32,7 @@ Pick a model whose chat template supports tool calls (Gemma 4, Qwen 2.5, Llama 3
 ## Using it
 
 ```python
-from agent import SupportAgent, get_model
+from flybot import SupportAgent, get_model
 
 bot = SupportAgent(get_model())
 print(bot.model.check())  # which model llama serve loaded
