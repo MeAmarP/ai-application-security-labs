@@ -32,7 +32,7 @@ Pick a model whose chat template supports tool calls (Gemma 4, Qwen 2.5, Llama 3
 ## Using it
 
 ```python
-from agent import SupportAgent, get_model
+from flybot import SupportAgent, get_model
 
 bot = SupportAgent(get_model())
 print(bot.model.check())  # which model llama serve loaded
