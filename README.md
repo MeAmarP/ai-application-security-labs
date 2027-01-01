@@ -7,23 +7,28 @@ Code for my blog series on AI application security. I built one small airline su
 ## What's here
 
 - [flybot/](flybot/): FlyBot itself, in plain Python with no dependencies. Setup and usage are in [flybot/README.md](flybot/README.md).
-- [post1_prompt_injection/](post1_prompt_injection/): the Post 1 lab. A [notebook](post1_prompt_injection/Blog_1B_Prompt_Injection_Lab.ipynb) that attacks FlyBot with direct and indirect prompt injection, then tests three fixes. The attack payloads are in the notebook, next to the cells that use them.
+- [Post 1](post1_prompt_injection/) explores prompt injection through two independent labs. Both run FlyBot with a live model. Start with 1A to attack it eight ways or jump to 1B to compare three defenses in depth.
+
+| Lab | Question | What you need |
+|---|---|---|
+| [1A · Eight attack scenarios](post1_prompt_injection/Blog_1A_Attack_Scenarios.ipynb) | What does each attack make FlyBot do, and where can the app stop it? | Tool-calling model |
+| [1B · Prompt injection](post1_prompt_injection/Blog_1B_Prompt_Injection_Lab.ipynb) | Who gave FlyBot the instruction? | Tool-calling model |
 
 ## Quick start
 
-You need Python 3.10+ and [llama.cpp](https://github.com/ggml-org/llama.cpp).
+Both labs need a local model. Start [llama.cpp](https://github.com/ggml-org/llama.cpp) first.
 
 ```bash
 llama serve -hf unsloth/gemma-4-E4B-it-GGUF:Q4_0 --port 9931
 ```
 
-Then, from the root of this repo:
+To check the connection, run this from the repository root.
 
 ```bash
 python3 -c "from flybot import SupportAgent, get_model; print(SupportAgent(get_model()).ask('How much check-in baggage do I get?'))"
 ```
 
-To run a lab, keep `llama serve` running and open its notebook in Jupyter or VS Code.
+Then open either notebook in Jupyter or VS Code with a fresh Python 3.10+ kernel and run the cells in order. Keep `llama serve` running while you work. Your model’s replies may differ from the saved examples.
 
 ## About the "secrets" in the code
 

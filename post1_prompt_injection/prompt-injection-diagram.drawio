@@ -1,0 +1,165 @@
+<mxfile host="Electron">
+  <diagram id="pi" name="Prompt injection">
+    <mxGraphModel dx="2113" dy="1119" grid="1" gridSize="5" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#1B1F24;fontSize=20;fontStyle=1;fontFamily=Courier New;" value="Prompt Injection: How Planted Text Hijacks an AI System" vertex="1">
+          <mxGeometry height="34" width="920" x="355" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="in" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;spacing=6;fillColor=#F2F4F7;strokeColor=#B8C0CC;" value="&lt;b&gt;Inputs&lt;/b&gt;&lt;br&gt;&lt;small&gt;instructions, user questions, documents, tool results, past chats, saved memory&lt;/small&gt;" vertex="1">
+          <mxGeometry height="96" width="200" x="300" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="model" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;AI model&lt;/b&gt;&lt;br&gt;&lt;small&gt;reads all inputs together as one block of text: the &lt;i&gt;context window&lt;/i&gt;&lt;/small&gt;" vertex="1">
+          <mxGeometry height="96" width="200" x="590" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="out" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Model output&lt;/b&gt;&lt;br&gt;&lt;small&gt;answers, decisions, and commands for tools&lt;/small&gt;" vertex="1">
+          <mxGeometry height="96" width="200" x="880" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="sys" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;spacing=6;fillColor=#F2F4F7;strokeColor=#B8C0CC;" value="&lt;b&gt;Connected systems&lt;/b&gt;&lt;br&gt;&lt;small&gt;files, email, databases, cloud services, other agents&lt;/small&gt;" vertex="1">
+          <mxGeometry height="96" width="200" x="1160" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="in" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=12;labelBackgroundColor=default;" target="model" value="combined">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="model" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=12;labelBackgroundColor=default;" target="out" value="generates">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=12;labelBackgroundColor=default;" target="sys" value="triggers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="att" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;spacing=6;fillColor=#FFF0E5;strokeColor=#F0B48A;" value="&lt;b&gt;Attacker&#39;s hidden instructions&lt;/b&gt;&lt;br&gt;&lt;small&gt;planted in a web page, email, file, or message&lt;/small&gt;" vertex="1">
+          <mxGeometry height="70" width="200" x="300" y="331" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="att" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=12;labelBackgroundColor=default;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="in" value="Inserted Into">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="weak" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;spacing=6;fillColor=#FDECEC;strokeColor=#EBA3A3;align=left;spacingLeft=12;" value="&lt;b&gt;Core weakness:&lt;/b&gt; the model cannot reliably tell trusted instructions apart from untrusted data. Planted text can steer what it outputs, and what connected systems then do." vertex="1">
+          <mxGeometry height="70" width="770" x="535" y="331" as="geometry" />
+        </mxCell>
+        <mxCell id="banner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontColor=#1B1F24;spacing=6;fontStyle=1;fontSize=15;fillColor=#FFF6E0;strokeColor=#E8C36A;" value="Three real-world deployment factors make the damage worse" vertex="1">
+          <mxGeometry height="40" width="920" x="370" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="swimlane;startSize=44;html=1;whiteSpace=wrap;rounded=1;arcSize=6;fontSize=15;fontStyle=1;fontColor=#1B1F24;fillColor=#E9EDF3;swimlaneFillColor=#F7F8FA;strokeColor=#D5DAE1;" value="One shared context window" vertex="1">
+          <mxGeometry height="560" width="290" x="370" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="c1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#5A626E;" value="Everything the model sees is merged into one stream, with no enforced trust boundary between sources." vertex="1">
+          <mxGeometry height="52" width="270" x="10" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="grp" parent="c1" style="rounded=1;arcSize=5;html=1;dashed=1;fillColor=none;strokeColor=#B8C0CC;" value="" vertex="1">
+          <mxGeometry height="176" width="270" x="10" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="s0" parent="grp" style="rounded=1;whiteSpace=wrap;html=1;fontColor=#1B1F24;spacing=6;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=12;" value="System instructions&lt;br&gt;&lt;small&gt;(from the developer)&lt;/small&gt;" vertex="1">
+          <mxGeometry height="50" width="123" x="8" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="grp" style="rounded=1;whiteSpace=wrap;html=1;fontColor=#1B1F24;spacing=6;fillColor=#FFF0E5;strokeColor=#F0B48A;fontSize=12;" value="&lt;b&gt;User message&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="123" x="139" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="grp" style="rounded=1;whiteSpace=wrap;html=1;fontColor=#1B1F24;spacing=6;fillColor=#FFF0E5;strokeColor=#F0B48A;fontSize=12;" value="&lt;b&gt;Retrieved documents&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="123" x="8" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="grp" style="rounded=1;whiteSpace=wrap;html=1;fontColor=#1B1F24;spacing=6;fillColor=#FFF0E5;strokeColor=#F0B48A;fontSize=12;" value="&lt;b&gt;Tool results&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="123" x="139" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="grp" style="rounded=1;whiteSpace=wrap;html=1;fontColor=#1B1F24;spacing=6;fillColor=#FFF0E5;strokeColor=#F0B48A;fontSize=12;" value="&lt;b&gt;Chat history&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="123" x="8" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="grp" style="rounded=1;whiteSpace=wrap;html=1;fontColor=#1B1F24;spacing=6;fillColor=#FFF0E5;strokeColor=#F0B48A;fontSize=12;" value="&lt;b&gt;Saved memory&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="123" x="139" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="c1" source="grp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=12;labelBackgroundColor=default;" target="stream" value="merged">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="stream" parent="c1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;spacing=6;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="&lt;b&gt;One continuous stream of text&lt;/b&gt;&lt;br&gt;&lt;small&gt;split into &lt;i&gt;tokens&lt;/i&gt;&lt;/small&gt;" vertex="1">
+          <mxGeometry height="70" width="240" x="25" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" parent="c1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;spacing=6;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;b&gt;Trusted / Untrusated Text look alike&lt;/b&gt;&lt;br&gt;&lt;small&gt;planted text in a file or web page gets followed like a real instruction&lt;/small&gt;" vertex="1">
+          <mxGeometry height="84" width="240" x="25" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="c1" source="stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;" target="r1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="swimlane;startSize=44;html=1;whiteSpace=wrap;rounded=1;arcSize=6;fontSize=15;fontStyle=1;fontColor=#1B1F24;fillColor=#E9EDF3;swimlaneFillColor=#F7F8FA;strokeColor=#D5DAE1;" value="Poisoned memory persists" vertex="1">
+          <mxGeometry height="560" width="290" x="685" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="c2" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#5A626E;" value="An injection that gets written into stored knowledge keeps working after the original conversation ends." vertex="1">
+          <mxGeometry height="52" width="270" x="10" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="inj" parent="c2" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;spacing=6;fillColor=#FFF0E5;strokeColor=#F0B48A;" value="&lt;b&gt;Injection in one session&lt;/b&gt;&lt;br&gt;&lt;small&gt;tricks the model into saving attacker text&lt;/small&gt;" vertex="1">
+          <mxGeometry height="66" width="220" x="35" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="store" parent="c2" style="shape=cylinder3;boundedLbl=1;size=12;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#F3EEFF;strokeColor=#B9A6F0;" value="&lt;b&gt;Long-term stores&lt;/b&gt;&lt;br&gt;Chat memory&lt;br&gt;RAG knowledge base&lt;br&gt;Vector database&lt;br&gt;Hosted memory service" vertex="1">
+          <mxGeometry height="180" width="200" x="45" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" parent="c2" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;spacing=6;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;b&gt;Every later session is tainted&lt;/b&gt;&lt;br&gt;&lt;small&gt;any future conversation that reads from the store inherits the attack&lt;/small&gt;" vertex="1">
+          <mxGeometry height="84" width="240" x="25" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="c2" source="inj" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=12;labelBackgroundColor=default;" target="store" value="writes to">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="c2" source="store" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=12;labelBackgroundColor=default;" target="r2" value="read back by">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="swimlane;startSize=44;html=1;whiteSpace=wrap;rounded=1;arcSize=6;fontSize=15;fontStyle=1;fontColor=#1B1F24;fillColor=#E9EDF3;swimlaneFillColor=#F7F8FA;strokeColor=#D5DAE1;" value="Agents act on the output" vertex="1">
+          <mxGeometry height="560" width="290" x="1000" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" parent="c3" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#5A626E;" value="When model output drives tools, the attack moves beyond the chat window into real systems." vertex="1">
+          <mxGeometry height="52" width="270" x="10" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="aout" parent="c3" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;spacing=6;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="&lt;b&gt;Model decides next action&lt;/b&gt;&lt;br&gt;&lt;small&gt;based on the poisoned context&lt;/small&gt;" vertex="1">
+          <mxGeometry height="66" width="210" x="30" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="tools" parent="c3" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;spacing=6;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="&lt;b&gt;Tool calls&lt;/b&gt;&lt;br&gt;&lt;small&gt;file system · shell commands&lt;br&gt;email · cloud APIs&lt;br&gt;MCP servers · sub-agents&lt;/small&gt;" vertex="1">
+          <mxGeometry height="100" width="210" x="30" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="blast" parent="c3" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;spacing=6;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;b&gt;Bigger blast radius&lt;/b&gt;&lt;br&gt;&lt;small&gt;anything the tools can reach&lt;/small&gt;" vertex="1">
+          <mxGeometry height="70" width="210" x="30" y="344" as="geometry" />
+        </mxCell>
+        <mxCell id="chain" parent="c3" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;spacing=6;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;b&gt;Chained or self-spreading attacks&lt;/b&gt;&lt;br&gt;&lt;small&gt;one action feeds the next&lt;/small&gt;" vertex="1">
+          <mxGeometry height="74" width="210" x="30" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="c3" source="aout" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=12;labelBackgroundColor=default;" target="tools" value="issues">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="c3" source="tools" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;" target="blast" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="c3" source="blast" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;" target="chain" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="c3" source="tools" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.5;fontSize=12;labelBackgroundColor=default;dashed=1;strokeColor=#C9302C;fontColor=#C9302C;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="aout" value="results fed back">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="268" y="260" />
+              <mxPoint x="268" y="137" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg1" parent="1" style="rounded=1;html=1;strokeWidth=1;fillColor=#FFF0E5;strokeColor=#F0B48A;" value="" vertex="1">
+          <mxGeometry height="14" width="18" x="515" y="1061" as="geometry" />
+        </mxCell>
+        <mxCell id="lt1" parent="1" style="text;html=1;verticalAlign=middle;whiteSpace=wrap;fontColor=#1B1F24;fontSize=12;align=left;" value="Untrusted / attacker-controlled text" vertex="1">
+          <mxGeometry height="26" width="230" x="537" y="1055" as="geometry" />
+        </mxCell>
+        <mxCell id="lg2" parent="1" style="rounded=1;html=1;strokeWidth=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="" vertex="1">
+          <mxGeometry height="14" width="18" x="775" y="1061" as="geometry" />
+        </mxCell>
+        <mxCell id="lt2" parent="1" style="text;html=1;verticalAlign=middle;whiteSpace=wrap;fontColor=#1B1F24;fontSize=12;align=left;" value="Model and its processing" vertex="1">
+          <mxGeometry height="26" width="170" x="797" y="1055" as="geometry" />
+        </mxCell>
+        <mxCell id="lg3" parent="1" style="rounded=1;html=1;strokeWidth=1;fillColor=#F3EEFF;strokeColor=#B9A6F0;" value="" vertex="1">
+          <mxGeometry height="14" width="18" x="975" y="1061" as="geometry" />
+        </mxCell>
+        <mxCell id="lt3" parent="1" style="text;html=1;verticalAlign=middle;whiteSpace=wrap;fontColor=#1B1F24;fontSize=12;align=left;" value="Stored data" vertex="1">
+          <mxGeometry height="26" width="90" x="997" y="1055" as="geometry" />
+        </mxCell>
+        <mxCell id="lg4" parent="1" style="rounded=1;html=1;strokeWidth=1;fillColor=#f8cecc;strokeColor=#b85450;" value="" vertex="1">
+          <mxGeometry height="14" width="18" x="1095" y="1061" as="geometry" />
+        </mxCell>
+        <mxCell id="lt4" parent="1" style="text;html=1;verticalAlign=middle;whiteSpace=wrap;fontColor=#1B1F24;fontSize=12;align=left;" value="Risk / impact" vertex="1">
+          <mxGeometry height="26" width="100" x="1117" y="1055" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
