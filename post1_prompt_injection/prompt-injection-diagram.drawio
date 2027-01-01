@@ -4,6 +4,9 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
+        <mxCell id="6gwOjHg7KtZV_vYsDG5H-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;arcSize=5;" value="" vertex="1">
+          <mxGeometry height="975" width="1140" x="255" y="125" as="geometry" />
+        </mxCell>
         <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#1B1F24;fontSize=20;fontStyle=1;fontFamily=Courier New;" value="Prompt Injection: How Planted Text Hijacks an AI System" vertex="1">
           <mxGeometry height="34" width="920" x="355" y="135" as="geometry" />
         </mxCell>
