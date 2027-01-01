@@ -1,0 +1,123 @@
+<mxfile host="Electron">
+  <diagram id="pi" name="Prompt injection">
+    <mxGraphModel dx="2536" dy="1343" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="940" pageHeight="790" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#1B1F24;" value="How Prompt Injection Spreads Through an LLM System" vertex="1">
+          <mxGeometry height="34" width="900" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="in" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#FFF0E5;strokeColor=#F0B48A;" value="&lt;b&gt;Injected input&lt;/b&gt;&lt;br&gt;&lt;small&gt;attacker-controlled content&lt;/small&gt;" vertex="1">
+          <mxGeometry height="60" width="220" x="20" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="model" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#FDECEC;strokeColor=#EBA3A3;" value="&lt;b&gt;Model processes input&lt;/b&gt;&lt;br&gt;&lt;small&gt;the vulnerability lives here&lt;/small&gt;" vertex="1">
+          <mxGeometry height="60" width="240" x="350" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="sys" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#F2F4F7;strokeColor=#B8C0CC;" value="&lt;b&gt;Other system parts&lt;/b&gt;&lt;br&gt;&lt;small&gt;receive data or instructions&lt;/small&gt;" vertex="1">
+          <mxGeometry height="60" width="220" x="700" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="in" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;strokeWidth=1.5;fontColor=#5A626E;fontSize=12;" target="model" value="enters">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="model" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;strokeWidth=1.5;fontColor=#5A626E;fontSize=12;" target="sys" value="passes wrongly">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="banner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fontStyle=1;fillColor=#FFF6E0;strokeColor=#E8C36A;" value="Three deployment-time properties make it worse" vertex="1">
+          <mxGeometry height="40" width="900" x="20" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="model" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;strokeWidth=1.5;fontColor=#5A626E;fontSize=12;" target="banner" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" parent="1" style="swimlane;startSize=44;html=1;whiteSpace=wrap;rounded=1;arcSize=8;fontSize=15;fontStyle=1;fontColor=#1B1F24;fillColor=#E9EDF3;swimlaneFillColor=#F7F8FA;strokeColor=#D5DAE1;" value="1. Context-window pooling" vertex="1">
+          <mxGeometry height="500" width="280" x="20" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="grp" parent="c1" style="rounded=1;arcSize=6;html=1;dashed=1;fillColor=none;strokeColor=#B8C0CC;" value="" vertex="1">
+          <mxGeometry height="168" width="260" x="10" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s0" parent="grp" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontSize=13;" value="System prompt" vertex="1">
+          <mxGeometry height="48" width="118" x="8" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="grp" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontSize=13;" value="User input" vertex="1">
+          <mxGeometry height="48" width="118" x="134" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="grp" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontSize=13;" value="Retrieved documents" vertex="1">
+          <mxGeometry height="48" width="118" x="8" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="grp" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontSize=13;" value="Tool outputs" vertex="1">
+          <mxGeometry height="48" width="118" x="134" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="grp" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontSize=13;" value="Conversation history" vertex="1">
+          <mxGeometry height="48" width="118" x="8" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="grp" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontSize=13;" value="Memory" vertex="1">
+          <mxGeometry height="48" width="118" x="134" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="stream" parent="c1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="&lt;b&gt;Single token stream&lt;/b&gt;&lt;br&gt;&lt;small&gt;the model sees it all together&lt;/small&gt;" vertex="1">
+          <mxGeometry height="64" width="220" x="30" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="c1" source="grp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;strokeWidth=1.5;fontColor=#5A626E;fontSize=12;" target="stream" value="pooled">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" parent="c1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#FDECEC;strokeColor=#EBA3A3;" value="&lt;b&gt;No enforced&lt;br&gt;trust boundary&lt;/b&gt;" vertex="1">
+          <mxGeometry height="64" width="220" x="30" y="408" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="c1" source="stream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;strokeWidth=1.5;fontColor=#5A626E;fontSize=12;" target="r1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="swimlane;startSize=44;html=1;whiteSpace=wrap;rounded=1;arcSize=8;fontSize=15;fontStyle=1;fontColor=#1B1F24;fillColor=#E9EDF3;swimlaneFillColor=#F7F8FA;strokeColor=#D5DAE1;" value="2. Memory persistence" vertex="1">
+          <mxGeometry height="500" width="280" x="330" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="inj" parent="c2" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#FFF0E5;strokeColor=#F0B48A;" value="&lt;b&gt;Injection&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="180" x="50" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="store" parent="c2" style="shape=cylinder3;boundedLbl=1;size=12;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#F3EEFF;strokeColor=#B9A6F0;" value="&lt;b&gt;Persistent stores&lt;/b&gt;&lt;br&gt;Long-term memory&lt;br&gt;RAG corpus&lt;br&gt;Vector store&lt;br&gt;Hosted memory service" vertex="1">
+          <mxGeometry height="170" width="200" x="40" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" parent="c2" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#FDECEC;strokeColor=#EBA3A3;" value="&lt;b&gt;Every later session&lt;br&gt;that reads is tainted&lt;/b&gt;" vertex="1">
+          <mxGeometry height="64" width="220" x="30" y="408" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="c2" source="inj" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;strokeWidth=1.5;fontColor=#5A626E;fontSize=12;" target="store" value="writes to">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="c2" source="store" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;strokeWidth=1.5;fontColor=#5A626E;fontSize=12;" target="r2" value="read by">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="swimlane;startSize=44;html=1;whiteSpace=wrap;rounded=1;arcSize=8;fontSize=15;fontStyle=1;fontColor=#1B1F24;fillColor=#E9EDF3;swimlaneFillColor=#F7F8FA;strokeColor=#D5DAE1;" value="3. Agentic execution" vertex="1">
+          <mxGeometry height="500" width="280" x="640" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="out" parent="c3" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="&lt;b&gt;Model output&lt;/b&gt;" vertex="1">
+          <mxGeometry height="50" width="200" x="30" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="tools" parent="c3" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#EEF4FF;strokeColor=#9DB8F2;" value="&lt;b&gt;Tool calls&lt;/b&gt;&lt;br&gt;File system · Shell&lt;br&gt;Email · Cloud APIs&lt;br&gt;MCP servers · Sub-agents" vertex="1">
+          <mxGeometry height="100" width="200" x="30" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="blast" parent="c3" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#FDECEC;strokeColor=#EBA3A3;" value="&lt;b&gt;Wider blast radius&lt;/b&gt;&lt;br&gt;&lt;small&gt;anything the tools can reach&lt;/small&gt;" vertex="1">
+          <mxGeometry height="64" width="200" x="30" y="298" as="geometry" />
+        </mxCell>
+        <mxCell id="chain" parent="c3" style="rounded=1;whiteSpace=wrap;html=1;fontSize=14;fontColor=#1B1F24;fillColor=#FDECEC;strokeColor=#EBA3A3;" value="&lt;b&gt;Chained or self-replicating&lt;br&gt;effects&lt;/b&gt;" vertex="1">
+          <mxGeometry height="64" width="200" x="30" y="408" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="c3" source="out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;strokeWidth=1.5;fontColor=#5A626E;fontSize=12;" target="tools" value="drives">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="c3" source="tools" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;strokeWidth=1.5;fontColor=#5A626E;fontSize=12;" target="blast" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="c3" source="tools" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;strokeWidth=1.5;fontColor=#5A626E;fontSize=12;dashed=1;strokeColor=#C9302C;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" target="out" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="256" y="204" />
+              <mxPoint x="256" y="81" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="c3" source="blast" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;strokeWidth=1.5;fontColor=#5A626E;fontSize=12;" target="chain" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#1B1F24;" value="&lt;font color=&#39;#C9302C&#39;&gt;&lt;b&gt;- - -&lt;/b&gt;&lt;/font&gt;&amp;nbsp; Tool outputs re-enter the context window, enabling the chained effects" vertex="1">
+          <mxGeometry height="30" width="660" x="140" y="740" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
